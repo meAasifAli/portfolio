@@ -9,25 +9,12 @@ export interface Education {
 
 export const education: Education[] = [
   {
-    degree: "Master of Computer Science",
-    institution: "University of Technology",
-    year: "2020 - 2022",
-    description:
-      "Specialized in Artificial Intelligence and Machine Learning. Graduated with honors.",
-    location: "New York, USA",
-    achievements: [
-      "Published research paper on Machine Learning applications",
-      "Led the AI research team",
-      "Graduated with distinction",
-    ],
-  },
-  {
-    degree: "Bachelor of Science in Computer Science",
-    institution: "State University",
-    year: "2016 - 2020",
+    degree: "Bachelor of Technology in Computer Science",
+    institution: "APJ Abdul Kalam Technological University",
+    year: "2019 - 2023",
     description:
       "Focused on Software Engineering and Web Development. Active member of the Computer Science Club.",
-    location: "Boston, USA",
+    location: "Kannur, Kerala",
     achievements: [
       "Dean's List for academic excellence",
       "Senior Project: Developed a full-stack web application",
@@ -35,11 +22,11 @@ export const education: Education[] = [
     ],
   },
   {
-    degree: "High School Diploma",
-    institution: "Tech High School",
-    year: "2012 - 2016",
+    degree: "High School",
+    institution: "Government Higher Secondary School Khanda",
+    year: "2014 - 2018",
     description: "Advanced Placement in Computer Science and Mathematics.",
-    location: "Chicago, USA",
+    location: "Budgam, J&K",
     achievements: [
       "AP Computer Science A: Score 5",
       "National Merit Scholar",
