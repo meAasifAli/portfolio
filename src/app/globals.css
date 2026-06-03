@@ -1,11 +1,165 @@
 @import "tailwindcss";
 
+/* ============================================
+   CORE DESIGN TOKENS
+   ============================================ */
 :root {
-  --bg-primary: #28293e;
-  --text-primary: #ef6d58;
-  --text-secondary: #391400;
+  /* Backgrounds */
+  --bg-dark: #09090b;
+  --bg-card-dark: #18181b;
+  --border-dark: rgba(255, 255, 255, 0.08);
+
+  --bg-light: #fafafa;
+  --bg-card-light: #ffffff;
+  --border-light: #e4e4e7;
+
+  /* Brand */
+  --violet: #7c3aed;
+  --violet-hover: #6d28d9;
+  --violet-subtle: rgba(124, 58, 237, 0.08);
+  --violet-border: rgba(124, 58, 237, 0.2);
+
+  /* Text */
+  --text-dark-primary: #fafafa;
+  --text-dark-muted: #a1a1aa;
+  --text-light-primary: #09090b;
+  --text-light-muted: #71717a;
+
+  /* Legacy support */
+  --bg-primary: var(--bg-dark);
+  --bg-secondary: var(--bg-light);
+  --primary: var(--violet);
+  --primary-hover: var(--violet-hover);
+  --secondary: var(--text-light-primary);
+  --text-primary: var(--violet);
+  --text-secondary: var(--text-light-primary);
+  --text-muted: var(--text-light-muted);
+  --bg-light-2: #f0f0f5;
+  --accent: #7c3aed;
+  --accent-light: var(--violet-subtle);
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --primary-light: var(--violet-subtle);
 }
 
-body {
-  background-color: #fdf0e9;
+/* ============================================
+   BASE
+   ============================================ */
+@layer base {
+  body {
+    @apply bg-[var(--bg-light)] text-[var(--text-light-primary)];
+  }
+  ::selection {
+    background: var(--violet);
+    color: #fff;
+  }
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+@layer utilities {
+  /* Only use gradient sparingly — one accent word per section */
+  .text-accent {
+    color: var(--violet);
+  }
+
+  /* Subtle tag style */
+  .tag-violet {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--violet);
+    padding: 4px 12px;
+    background: var(--violet-subtle);
+    border: 1px solid var(--violet-border);
+    border-radius: 999px;
+  }
+
+  /* Card variants */
+  .card-dark {
+    background: var(--bg-card-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+  }
+
+  .card-light {
+    background: var(--bg-card-light);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+  }
+
+  /* Premium shadow — subtle */
+  .shadow-card {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+  }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--violet-hover); }
+
+/* ============================================
+   CAROUSEL DOTS
+   ============================================ */
+.custom-dots li button {
+  border: none !important;
+  background: #d4d4d8 !important;
+  opacity: 1;
+  width: 6px !important;
+  height: 6px !important;
+  transition: all 0.3s ease;
+  border-radius: 99px !important;
+}
+.custom-dots li.react-multi-carousel-dot--active button {
+  background: var(--violet) !important;
+  width: 20px !important;
+}
+
+/* ============================================
+   SKILL PILL HOVER (used in Skills section)
+   ============================================ */
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card-light);
+  color: var(--text-light-primary);
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.skill-pill:hover {
+  border-color: var(--violet-border);
+  background: var(--violet-subtle);
+  color: var(--violet);
+}
+
+.dark-section .skill-pill {
+  background: var(--bg-card-dark);
+  border-color: var(--border-dark);
+  color: var(--text-dark-primary);
+}
+
+.dark-section .skill-pill:hover {
+  border-color: var(--violet-border);
+  background: var(--violet-subtle);
+  color: #c4b5fd;
 }

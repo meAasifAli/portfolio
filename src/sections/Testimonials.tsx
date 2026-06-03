@@ -9,61 +9,36 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 
 const responsive = {
-  desktop: {
-    breakpoint: { max: 3000, min: 1024 },
-    items: 2,
-    slidesToSlide: 1,
-  },
-  tablet: {
-    breakpoint: { max: 1024, min: 464 },
-    items: 1,
-    slidesToSlide: 1,
-  },
-  mobile: {
-    breakpoint: { max: 464, min: 0 },
-    items: 1,
-    slidesToSlide: 1,
-  },
+  desktop: { breakpoint: { max: 3000, min: 1024 }, items: 2, slidesToSlide: 1 },
+  tablet: { breakpoint: { max: 1024, min: 640 }, items: 1, slidesToSlide: 1 },
+  mobile: { breakpoint: { max: 640, min: 0 }, items: 1, slidesToSlide: 1 },
 };
 
 const Testimonials = () => {
   return (
-    <section
-      id="testimonials"
-      className="min-h-screen py-4 lg:py-8 flex flex-col gap-4 sm:gap-6 md:gap-8 justify-center items-center w-full z-0"
-      aria-labelledby="testimonials-heading"
-    >
-      <div className="px-4 md:px-0 flex flex-col gap-8 lg:gap-0 lg:flex-row items-center justify-center sm:justify-between w-full sm:w-full md:w-4/5 lg:w-4/5 mx-auto">
-        {/* Text Content */}
+    <section id="testimonials" className="bg-[var(--bg-light)] py-12 md:py-20 lg:py-28">
+      <div className="max-w-6xl mx-auto px-5">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 100 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-col gap-6"
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-12"
         >
-          <span className="text-base font-normal uppercase leading-8 text-[var(--text-primary)]">
-            Testimonials
-          </span>
-
-          <h1
-            id="testimonials-heading"
-            className="lg:text-5xl text-3xl sm:text-4xl md:text-4xl font-bold text-[var(--text-secondary)] leading-snug tracking-tight max-w-lg"
-          >
-            What Clients Say
-          </h1>
-
-          <p className="text-sm font-normal leading-6 opacity-65 text-[var(--text-secondary)] max-w-lg">
-            Hear from the people I&apos;ve worked with and the impact we&apos;ve
-            created together.
-          </p>
+          <span className="tag-violet mb-5 block w-fit">Testimonials</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-light-primary)] leading-tight tracking-tight max-w-lg">
+            What clients{" "}
+            <span className="text-[var(--violet)]">say</span>
+          </h2>
         </motion.div>
 
-        {/* Testimonials Carousel */}
+        {/* Carousel */}
         <motion.div
-          initial={{ opacity: 0, y: 100 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full lg:w-[580px]"
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
         >
           <Carousel
             responsive={responsive}
@@ -71,53 +46,39 @@ const Testimonials = () => {
             autoPlay={true}
             autoPlaySpeed={5000}
             keyBoardControl={true}
-            customTransition="transform 300ms ease-in-out"
-            transitionDuration={300}
-            containerClass="carousel-container"
-            removeArrowOnDeviceType={["tablet", "mobile"]}
-            dotListClass="custom-dot-list-style"
-            itemClass="carousel-item-padding-40-px"
+            arrows={false}
+            showDots={true}
+            containerClass="pb-12"
+            dotListClass="flex gap-2 justify-center custom-dots"
+            itemClass="px-3"
           >
-            {testimonials.map((testimonial: Testimonial, index: number) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-all duration-300 h-full mx-2"
-              >
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center gap-2">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="w-5 h-5 text-[var(--text-primary)] fill-[var(--text-primary)]"
-                      />
+            {testimonials.map((t: Testimonial, i: number) => (
+              <div key={i} className="h-full pb-1">
+                <div className="bg-white border border-[var(--border-light)] rounded-xl p-7 shadow-card hover:shadow-card-hover transition-all duration-300 h-full flex flex-col">
+                  {/* Stars */}
+                  <div className="flex gap-0.5 mb-4">
+                    {Array(5).fill(0).map((_, j) => (
+                      <Star key={j} className="w-4 h-4 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <p className="text-[var(--text-secondary)] opacity-75">
-                    {testimonial.content}
+
+                  {/* Quote */}
+                  <p className="text-base text-[var(--text-light-muted)] leading-relaxed flex-1 mb-6">
+                    &ldquo;{t.content}&rdquo;
                   </p>
-                  <div className="flex items-center gap-4">
-                    <div className="relative w-12 h-12 rounded-full overflow-hidden">
-                      <Image
-                        src={testimonial.avatar}
-                        alt={testimonial.name}
-                        fill
-                        className="object-cover"
-                      />
+
+                  {/* Author */}
+                  <div className="flex items-center gap-3 pt-5 border-t border-[var(--border-light)]">
+                    <div className="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+                      <Image src={t.avatar} alt={t.name} fill className="object-cover" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[var(--text-secondary)]">
-                        {testimonial.name}
-                      </h3>
-                      <p className="text-sm text-[var(--text-secondary)] opacity-65">
-                        {testimonial.position}
-                      </p>
+                      <p className="text-sm font-bold text-[var(--text-light-primary)]">{t.name}</p>
+                      <p className="text-xs text-[var(--text-light-muted)]">{t.position}</p>
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </Carousel>
         </motion.div>

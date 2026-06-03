@@ -1,327 +1,353 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
-interface Point3D {
-  x: number;
-  y: number;
-  z: number;
-  skill: string;
+interface Skill {
+  name: string;
+  icon: string;
 }
 
-interface Point2D extends Point3D {
-  x2d: number;
-  y2d: number;
-  scale: number;
-}
-
-interface MousePosition {
-  x: number;
-  y: number;
-}
-
-const skills: string[] = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "Tailwind CSS",
-  "Node.js",
-  "Express",
-  "MongoDB",
-  "PostgreSQL",
-  "Git",
-  "Docker",
-  "AWS",
-  "CI/CD",
-  "JavaScript",
-  "HTML/CSS",
-  "REST API",
-  "GraphQL",
-  "Java",
-  "Spring boot",
-  "Python",
-  "FastAPI",
-  "Django",
-  "DNS",
-  "Cloudflare",
+const skillGroups: {
+  id: string;
+  label: string;
+  dot: string;
+  count: string;
+  skills: Skill[];
+}[] = [
+  {
+    id: "frontend",
+    label: "Frontend",
+    dot: "#7c3aed",
+    count: "7 technologies",
+    skills: [
+      {
+        name: "React",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+      },
+      {
+        name: "Next.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+      },
+      {
+        name: "TypeScript",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+      },
+      {
+        name: "JavaScript",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+      },
+      {
+        name: "Tailwind CSS",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+      },
+      {
+        name: "HTML5",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+      },
+      {
+        name: "Redux",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg",
+      },
+    ],
+  },
+  {
+    id: "mobile",
+    count: "2 technologies",
+    dot: "#d97706",
+    label: "Mobile",
+    skills: [
+      {
+        name: "React Native",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+      },
+      {
+        name: "Flutter",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg",
+      },
+    ],
+  },
+  {
+    id: "backend",
+    label: "Backend",
+    dot: "#0891b2",
+    count: "8 technologies",
+    skills: [
+      {
+        name: "Node.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+      },
+      {
+        name: "Express.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+      },
+      {
+        name: "Python",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+      },
+      {
+        name: "FastAPI",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+      },
+      {
+        name: "Django",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
+      },
+      {
+        name: "Java",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
+      },
+      {
+        name: "Spring Boot",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
+      },
+      {
+        name: "GraphQL",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg",
+      },
+    ],
+  },
+  {
+    id: "database",
+    label: "Database",
+    dot: "#059669",
+    count: "5 technologies",
+    skills: [
+      {
+        name: "MongoDB",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
+      },
+      {
+        name: "PostgreSQL",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+      },
+      {
+        name: "MySQL",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+      },
+      {
+        name: "Redis",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg",
+      },
+      {
+        name: "Firebase",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg",
+      },
+    ],
+  },
+  {
+    id: "devops",
+    label: "DevOps & Tools",
+    dot: "#d97706",
+    count: "7 technologies",
+    skills: [
+      {
+        name: "Docker",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
+      },
+      {
+        name: "AWS",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      },
+      {
+        name: "Git",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
+      },
+      {
+        name: "GitHub",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+      },
+      {
+        name: "Vercel",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg",
+      },
+      {
+        name: "GitHub Actions",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg",
+      },
+      {
+        name: "Linux",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
+      },
+    ],
+  },
+ 
+  
 ];
 
-const Skills: React.FC = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [rotation, setRotation] = useState<MousePosition>({ x: 0, y: 0 });
-  const [isDragging, setIsDragging] = useState<boolean>(false);
-  const [lastMouse, setLastMouse] = useState<MousePosition>({ x: 0, y: 0 });
-  const animationRef = useRef<number | null>(null);
-  const autoRotateRef = useRef<number>(0);
+/* ── animation variants ── */
+const gridVariants = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.045, delayChildren: 0.05 },
+  },
+  exit: { opacity: 0, transition: { duration: 0.12 } },
+};
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+const cardVariants = {
+  hidden: { opacity: 0, y: 14, scale: 0.94 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.28, ease: [0.25, 0.46, 0.45, 0.94] },
+  },
+};
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+const Skills = () => {
+  const [active, setActive] = useState("frontend");
+  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
 
-    const dpr = window.devicePixelRatio || 1;
-
-    const updateSize = (): void => {
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
-    };
-
-    updateSize();
-    window.addEventListener("resize", updateSize);
-
-    // Create 3D points for skills using Fibonacci sphere algorithm
-    const radius = 140;
-    const points: Point3D[] = skills.map((skill, i) => {
-      const phi = Math.acos(-1 + (2 * i) / skills.length);
-      const theta = Math.sqrt(skills.length * Math.PI) * phi;
-
-      return {
-        x: radius * Math.cos(theta) * Math.sin(phi),
-        y: radius * Math.sin(theta) * Math.sin(phi),
-        z: radius * Math.cos(phi),
-        skill: skill,
-      };
-    });
-
-    const render = (): void => {
-      const rect = canvas.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Update auto-rotation
-      if (!isDragging) {
-        autoRotateRef.current += 0.005;
-      }
-
-      // Rotate and project points
-      const rotatedPoints: Point2D[] = points.map((p) => {
-        let x = p.x;
-        let y = p.y;
-        let z = p.z;
-
-        // Y-axis rotation (horizontal)
-        const rotY = rotation.y + autoRotateRef.current;
-        const cosY = Math.cos(rotY);
-        const sinY = Math.sin(rotY);
-        const tempX = x * cosY - z * sinY;
-        const tempZ = x * sinY + z * cosY;
-        x = tempX;
-        z = tempZ;
-
-        // X-axis rotation (vertical)
-        const rotX = rotation.x;
-        const cosX = Math.cos(rotX);
-        const sinX = Math.sin(rotX);
-        const tempY = y * cosX - z * sinX;
-        z = y * sinX + z * cosX;
-        y = tempY;
-
-        // 3D to 2D projection
-        const perspective = 400;
-        const scale = perspective / (perspective + z);
-        const x2d = x * scale + width / 2;
-        const y2d = y * scale + height / 2;
-
-        return {
-          x,
-          y,
-          z,
-          x2d,
-          y2d,
-          scale,
-          skill: p.skill,
-        };
-      });
-
-      // Sort by z (draw far points first)
-      rotatedPoints.sort((a, b) => a.z - b.z);
-
-      // Draw connections
-      ctx.strokeStyle = "rgba(139, 92, 246, 0.15)";
-      ctx.lineWidth = 1;
-      for (let i = 0; i < rotatedPoints.length; i++) {
-        for (let j = i + 1; j < rotatedPoints.length; j++) {
-          const p1 = rotatedPoints[i];
-          const p2 = rotatedPoints[j];
-          const dist = Math.hypot(p1.x2d - p2.x2d, p1.y2d - p2.y2d);
-          if (dist < 120) {
-            const opacity = 1 - dist / 120;
-            ctx.strokeStyle = `rgba(139, 92, 246, ${opacity * 0.15})`;
-            ctx.beginPath();
-            ctx.moveTo(p1.x2d, p1.y2d);
-            ctx.lineTo(p2.x2d, p2.y2d);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Draw points and labels
-      rotatedPoints.forEach((p) => {
-        const normalizedZ = (p.z + radius) / (2 * radius);
-        const opacity = 0.3 + normalizedZ * 0.7;
-        const size = 3 + p.scale * 2;
-
-        // Draw glow
-        const gradient = ctx.createRadialGradient(
-          p.x2d,
-          p.y2d,
-          0,
-          p.x2d,
-          p.y2d,
-          size * 3
-        );
-        gradient.addColorStop(0, `rgba(139, 92, 246, ${opacity * 0.4})`);
-        gradient.addColorStop(1, "rgba(139, 92, 246, 0)");
-        ctx.fillStyle = gradient;
-        ctx.beginPath();
-        ctx.arc(p.x2d, p.y2d, size * 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Draw point
-        ctx.beginPath();
-        ctx.arc(p.x2d, p.y2d, size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(139, 92, 246, ${opacity})`;
-        ctx.fill();
-
-        // Draw text
-        const fontSize = 11 + p.scale * 2;
-        ctx.font = `600 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-        ctx.fillStyle = `rgba(255, 255, 255, ${opacity * 0.9})`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        // Add text shadow for better visibility
-        ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
-        ctx.shadowBlur = 4;
-        ctx.fillText(p.skill, p.x2d, p.y2d - 12 * p.scale);
-        ctx.shadowBlur = 0;
-      });
-
-      animationRef.current = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      window.removeEventListener("resize", updateSize);
-      if (animationRef.current !== null) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, [rotation, isDragging]);
-
-  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>): void => {
-    setIsDragging(true);
-    setLastMouse({ x: e.clientX, y: e.clientY });
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>): void => {
-    if (!isDragging) return;
-
-    const deltaX = e.clientX - lastMouse.x;
-    const deltaY = e.clientY - lastMouse.y;
-
-    setRotation((prev) => ({
-      x: prev.x + deltaY * 0.01,
-      y: prev.y + deltaX * 0.01,
-    }));
-
-    setLastMouse({ x: e.clientX, y: e.clientY });
-  };
-
-  const handleMouseUp = (): void => {
-    setIsDragging(false);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>): void => {
-    setIsDragging(true);
-    const touch = e.touches[0];
-    setLastMouse({ x: touch.clientX, y: touch.clientY });
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLCanvasElement>): void => {
-    if (!isDragging) return;
-
-    const touch = e.touches[0];
-    const deltaX = touch.clientX - lastMouse.x;
-    const deltaY = touch.clientY - lastMouse.y;
-
-    setRotation((prev) => ({
-      x: prev.x + deltaY * 0.01,
-      y: prev.y + deltaX * 0.01,
-    }));
-
-    setLastMouse({ x: touch.clientX, y: touch.clientY });
-  };
-
-  const handleTouchEnd = (): void => {
-    setIsDragging(false);
-  };
+  const group = skillGroups.find((g) => g.id === active)!;
 
   return (
     <section
       id="skills"
-      className="min-h-screen py-4 lg:py-8 flex flex-col gap-4 sm:gap-6 md:gap-8 justify-center items-center bg-[var(--bg-primary)] w-full z-0"
-      aria-labelledby="skills-heading"
+      className="bg-[var(--bg-dark)] py-12 md:py-20 lg:py-28 overflow-hidden"
     >
-      <div className="px-4 md:px-0 flex flex-col gap-8 lg:gap-0 lg:flex-row items-center justify-center sm:justify-between w-full sm:w-full md:w-4/5 lg:w-4/5 mx-auto">
-        {/* Text Content */}
+      <div className="max-w-6xl mx-auto px-5">
+        {/* ── Header ── */}
         <motion.div
-          initial={{ opacity: 0, y: 100 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-col gap-6"
-          aria-live="polite"
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-10"
         >
-          <span className="text-base font-normal uppercase leading-8 text-[var(--text-primary)]">
-            Technical Expertise
-          </span>
-
-          <h1
-            id="skills-heading"
-            className="lg:text-5xl text-3xl sm:text-4xl md:text-4xl font-bold text-white leading-snug tracking-tight max-w-lg"
-          >
-            Skills & Technologies
-          </h1>
-
-          <p className="text-sm font-normal leading-6 text-white opacity-65 max-w-lg">
-            I specialize in building modern web applications using cutting-edge
-            technologies. Drag to rotate the sphere and explore my technical
-            skills and expertise.
-          </p>
+          <span className="tag-violet mb-5 block w-fit">Technical Skills</span>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight tracking-tight">
+              My <span className="text-[var(--violet)]">technology</span> stack
+            </h2>
+            <p className="text-sm text-[var(--text-dark-muted)] sm:text-right max-w-[220px]">
+              {skillGroups.reduce((a, g) => a + g.skills.length, 0)}{" "}
+              technologies across {skillGroups.length} domains
+            </p>
+          </div>
         </motion.div>
 
-        {/* 3D Skills Sphere */}
+        {/* ── Category tabs ── */}
         <motion.div
-          initial={{ opacity: 0, y: 100 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full lg:w-[580px] h-[400px] lg:h-[500px] relative"
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="flex flex-wrap gap-2 mb-8"
         >
-          <div className="border border-gray-700 rounded-md bg-[var(--bg-primary)] w-full h-full flex items-center justify-center relative overflow-hidden">
-            <canvas
-              ref={canvasRef}
-              className="w-full h-full cursor-grab active:cursor-grabbing"
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              style={{ touchAction: "none" }}
-            />
+          {skillGroups.map((g) => (
+            <button
+              key={g.id}
+              onClick={() => setActive(g.id)}
+              className={`flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-semibold transition-all duration-200 ${
+                active === g.id
+                  ? "bg-[var(--violet)] text-white"
+                  : "bg-white/5 border border-white/10 text-white/50 hover:text-white/80 hover:bg-white/8"
+              }`}
+            >
+              <span
+                className="w-2 h-2 rounded-full flex-shrink-0"
+                style={{
+                  background: active === g.id ? "rgba(255,255,255,0.7)" : g.dot,
+                }}
+              />
+              {g.label}
+              <span
+                className={`text-[10px] font-normal ml-0.5 ${
+                  active === g.id ? "text-white/60" : "text-white/25"
+                }`}
+              >
+                {g.skills.length}
+              </span>
+            </button>
+          ))}
+        </motion.div>
 
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-xs text-white opacity-40 pointer-events-none">
-              Drag to rotate • Scroll to explore
-            </div>
+        {/* ── Skill cards ── */}
+        <div className="min-h-[180px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              variants={gridVariants}
+              initial="hidden"
+              animate="show"
+              exit="exit"
+              className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-3"
+            >
+              {group.skills.map((skill) => (
+                <motion.div
+                  key={skill.name}
+                  variants={cardVariants}
+                  onHoverStart={() => setHoveredSkill(skill.name)}
+                  onHoverEnd={() => setHoveredSkill(null)}
+                  whileHover={{ scale: 1.08, y: -4 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                  className="aspect-square flex flex-col items-center justify-center gap-2 rounded-2xl cursor-default select-none transition-colors duration-200 p-3"
+                  style={{
+                    background:
+                      hoveredSkill === skill.name
+                        ? `${group.dot}22`
+                        : `${group.dot}0f`,
+                    border: `1.5px solid ${
+                      hoveredSkill === skill.name
+                        ? `${group.dot}50`
+                        : `${group.dot}20`
+                    }`,
+                  }}
+                >
+                  {/* Logo */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={skill.icon}
+                    alt={skill.name}
+                    className="w-9 h-9 object-contain"
+                    loading="lazy"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = "none";
+                    }}
+                  />
+                  {/* Name */}
+                  <span
+                    className="text-[10px] font-semibold text-center leading-tight line-clamp-1 transition-colors duration-200 w-full"
+                    style={{
+                      color:
+                        hoveredSkill === skill.name
+                          ? group.dot
+                          : "rgba(255,255,255,0.55)",
+                    }}
+                  >
+                    {skill.name}
+                  </span>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* ── Bottom legend ── */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="mt-12 pt-8 border-t border-[var(--border-dark)] flex flex-wrap items-center justify-between gap-4"
+        >
+          <p className="text-sm text-[var(--text-dark-muted)]">
+            Click a category above to explore each domain
+          </p>
+          <div className="flex flex-wrap gap-4">
+            {skillGroups.map((g) => (
+              <button
+                key={g.id}
+                onClick={() => setActive(g.id)}
+                className="flex items-center gap-1.5 text-xs text-white/30 hover:text-white/60 transition-colors"
+              >
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{ background: g.dot }}
+                />
+                {g.label} ({g.skills.length})
+              </button>
+            ))}
           </div>
         </motion.div>
       </div>

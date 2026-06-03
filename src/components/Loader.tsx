@@ -1,71 +1,26 @@
 import React from "react";
 
-const Loader = () => {
-  return (
-    <div className="flex h-screen justify-center items-center">
-      <svg
-        width={80}
-        height={80}
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 200 200"
-      >
-        <circle
-          fill="#FF156D"
-          stroke="#FF156D"
-          strokeWidth={15}
-          r="15"
-          cx="40"
-          cy="100"
-        >
-          <animate
-            attributeName="opacity"
-            calcMode="spline"
-            dur="2"
-            values="1;0;1;"
-            keySplines=".5 0 .5 1;.5 0 .5 1"
-            repeatCount="indefinite"
-            begin="-.4"
-          ></animate>
-        </circle>
-        <circle
-          fill="#FF156D"
-          stroke="#FF156D"
-          strokeWidth={15}
-          r="15"
-          cx="100"
-          cy="100"
-        >
-          <animate
-            attributeName="opacity"
-            calcMode="spline"
-            dur="2"
-            values="1;0;1;"
-            keySplines=".5 0 .5 1;.5 0 .5 1"
-            repeatCount="indefinite"
-            begin="-.2"
-          ></animate>
-        </circle>
-        <circle
-          fill="#FF156D"
-          stroke="#FF156D"
-          strokeWidth={15}
-          r="15"
-          cx="160"
-          cy="100"
-        >
-          <animate
-            attributeName="opacity"
-            calcMode="spline"
-            dur="2"
-            values="1;0;1;"
-            keySplines=".5 0 .5 1;.5 0 .5 1"
-            repeatCount="indefinite"
-            begin="0"
-          ></animate>
-        </circle>
-      </svg>
+const Loader = () => (
+  <div className="flex h-screen justify-center items-center bg-[var(--bg-dark)]">
+    <div className="flex items-center gap-1.5">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="w-2 h-2 rounded-full bg-[var(--violet)]"
+          style={{
+            animation: `pulse 1.2s ease-in-out infinite`,
+            animationDelay: `${i * 0.15}s`,
+          }}
+        />
+      ))}
     </div>
-  );
-};
+    <style>{`
+      @keyframes pulse {
+        0%, 80%, 100% { opacity: 0.2; transform: scale(0.85); }
+        40% { opacity: 1; transform: scale(1); }
+      }
+    `}</style>
+  </div>
+);
 
 export default Loader;

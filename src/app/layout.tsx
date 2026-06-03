@@ -46,8 +46,15 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Aasif's Developer Portfolio",
+  title: "Aasif Ali — Full Stack Developer",
+  description:
+    "Aasif Ali is a Full Stack Developer specializing in React, Next.js, Node.js, and scalable web applications. Available for freelance and full-time opportunities.",
+  keywords: ["Full Stack Developer", "React", "Next.js", "Node.js", "Aasif Ali", "Web Developer"],
+  openGraph: {
+    title: "Aasif Ali — Full Stack Developer",
+    description: "Building seamless, scalable, and user-centric digital experiences.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

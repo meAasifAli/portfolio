@@ -2,13 +2,14 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { CheckCircle2, Mail, Phone } from "lucide-react";
 
 const socialLinks = [
   {
     name: "GitHub",
     url: "https://github.com/meAasifAli",
     icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
         <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.237 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
       </svg>
     ),
@@ -17,216 +18,159 @@ const socialLinks = [
     name: "LinkedIn",
     url: "https://linkedin.com/in/meAasifAli",
     icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
         <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
       </svg>
     ),
   },
 ];
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
+};
+
+const VP = { once: true, margin: "-80px" } as const;
+
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setSent(true);
+    setTimeout(() => setSent(false), 5000);
   };
 
   return (
-    <section
-      id="contact"
-      className="min-h-screen py-4 lg:py-8 flex flex-col gap-4 sm:gap-6 md:gap-8 justify-center items-center bg-[var(--bg-primary)] w-full z-0"
-      aria-labelledby="contact-heading"
-    >
-      <div className="px-4 md:px-0 flex flex-col gap-8 lg:gap-12 lg:flex-row items-center justify-center sm:justify-between w-full sm:w-full md:w-4/5 lg:w-4/5 mx-auto">
-        {/* Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-col gap-6 w-full lg:w-1/2"
-          aria-live="polite"
-        >
-          <span className="text-base font-normal uppercase leading-8 text-[var(--text-primary)]">
-            Get In Touch
-          </span>
+    <section id="contact" className="bg-[var(--bg-light)] py-12 md:py-20 lg:py-28">
+      <div className="max-w-6xl mx-auto px-5">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
 
-          <h2
-            id="contact-heading"
-            className="lg:text-5xl text-3xl sm:text-4xl md:text-4xl font-bold text-white leading-snug tracking-tight max-w-lg"
+          {/* Left — info */}
+          <motion.div
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+            initial="hidden"
+            whileInView="show"
+            viewport={VP}
+            className="lg:col-span-2 flex flex-col gap-8"
           >
-            Let&apos;s Work Together
-          </h2>
-
-          <p className="text-base font-normal leading-8 text-white mx-w-md">
-            Have a project in mind or want to discuss potential opportunities?
-            Feel free to reach out through the form or connect with me on social
-            media.
-          </p>
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-white mb-1"
+            <div className="flex flex-col gap-5">
+              <motion.span variants={fadeUp}>
+                <span className="tag-violet">Contact</span>
+              </motion.span>
+              <motion.h2
+                variants={fadeUp}
+                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-light-primary)] leading-tight tracking-tight"
               >
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter your Name"
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-[var(--text-primary)] focus:border-[var(--text-primary)] bg-white/5 backdrop-blur-sm text-white placeholder-gray-400"
-                required
-              />
+                Let&apos;s build something{" "}
+                <span className="text-[var(--violet)]">together</span>
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-[var(--text-light-muted)] leading-relaxed text-base">
+                Have a project in mind, or just want to say hi? Fill out the form and I&apos;ll get back to you within 24 hours.
+              </motion.p>
             </div>
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-white mb-1"
-              >
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your Email address"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-[var(--text-primary)] focus:border-[var(--text-primary)] bg-white/5 backdrop-blur-sm text-white placeholder-gray-400"
-                required
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="message"
-                className="block text-sm font-medium text-white mb-1"
-              >
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Your message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={4}
-                className="w-full px-4 py-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-[var(--text-primary)] focus:border-[var(--text-primary)] bg-white/5 backdrop-blur-sm text-white placeholder-gray-400"
-                required
-              />
-            </div>
-            <motion.button
-              initial={{ scale: 1 }}
-              whileHover={{ scale: 1.1 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              type="submit"
-              className="w-[154px] h-[48px] bg-[var(--text-primary)] uppercase text-sm text-white font-black rounded-md"
-            >
-              Send Message
-            </motion.button>
-          </form>
-        </motion.div>
 
-        {/* Contact Information */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full lg:w-1/2 flex flex-col gap-8"
-        >
-          <div className="border border-gray-200 rounded-md p-4 md:p-6 lg:p-8 bg-white/5 backdrop-blur-sm">
-            <h3 className="text-2xl font-semibold text-white mb-4">
-              Contact Information
-            </h3>
-            <div className="space-y-4">
-              <div className="flex items-center">
-                <div
-                  className="p-4 rounded-full bg-[var(--text-primary)]"
-                  aria-hidden="true"
-                >
-                  <svg
-                    className="w-6 h-6 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
+            <motion.div variants={fadeUp} className="flex flex-col gap-4">
+              <a href="mailto:aasif15310@gmail.com" className="flex items-center gap-3 text-[var(--text-light-muted)] hover:text-[var(--text-light-primary)] transition-colors duration-200">
+                <div className="w-9 h-9 rounded-lg bg-[var(--violet-subtle)] border border-[var(--violet-border)] flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-4 h-4 text-[var(--violet)]" />
                 </div>
-                <span className="text-white ml-4">
-                  <a href="mailto:aasif15310@gmail.com">aasif15310@gmail.com</a>
-                </span>
-              </div>
-              <div className="flex items-center">
-                <div
-                  className="p-4 rounded-full bg-[var(--text-primary)]"
-                  aria-hidden="true"
-                >
-                  <svg
-                    className="w-6 h-6 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
+                <span className="text-sm">aasif15310@gmail.com</span>
+              </a>
+              <a href="tel:+917889423564" className="flex items-center gap-3 text-[var(--text-light-muted)] hover:text-[var(--text-light-primary)] transition-colors duration-200">
+                <div className="w-9 h-9 rounded-lg bg-[var(--violet-subtle)] border border-[var(--violet-border)] flex items-center justify-center flex-shrink-0">
+                  <Phone className="w-4 h-4 text-[var(--violet)]" />
                 </div>
-                <span className="text-white ml-4">
-                  <a href="tel:+917889423564">+91 7889423564</a>
-                </span>
-              </div>
-            </div>
+                <span className="text-sm">+91 78894 23564</span>
+              </a>
+            </motion.div>
 
-            <div className="mt-8">
-              <h4 className="text-lg font-semibold text-white mb-4">
-                Connect with me
-              </h4>
-              <div className="flex gap-4">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-full bg-[var(--text-primary)] text-white hover:bg-[var(--text-primary)]/80 transition-colors"
-                    aria-label={`Visit my ${link.name} profile`}
+            <motion.div variants={fadeUp} className="flex gap-2">
+              {socialLinks.map((s) => (
+                <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}
+                  className="w-10 h-10 rounded-lg bg-white border border-[var(--border-light)] flex items-center justify-center text-zinc-400 hover:text-[var(--violet)] hover:border-[var(--violet-border)] transition-all duration-200">
+                  {s.icon}
+                </a>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          {/* Right — form */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VP}
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="lg:col-span-3"
+          >
+            <div className="bg-white border border-[var(--border-light)] rounded-xl p-7 shadow-card">
+              {sent ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex flex-col items-center justify-center py-12 gap-4 text-center"
+                >
+                  <div className="w-14 h-14 rounded-full bg-[var(--violet-subtle)] border border-[var(--violet-border)] flex items-center justify-center">
+                    <CheckCircle2 className="w-7 h-7 text-[var(--violet)]" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-[var(--text-light-primary)] mb-1">Message sent!</h3>
+                    <p className="text-sm text-[var(--text-light-muted)]">I&apos;ll get back to you within 24 hours.</p>
+                  </div>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {[
+                      { name: "name", label: "Name", type: "text", placeholder: "Your name" },
+                      { name: "email", label: "Email", type: "email", placeholder: "your@email.com" },
+                    ].map((f) => (
+                      <div key={f.name} className="flex flex-col gap-1.5">
+                        <label className="text-xs font-semibold text-[var(--text-light-muted)] uppercase tracking-widest">{f.label}</label>
+                        <input
+                          type={f.type}
+                          name={f.name}
+                          value={form[f.name as keyof typeof form]}
+                          onChange={handleChange}
+                          placeholder={f.placeholder}
+                          required
+                          className="w-full h-11 px-4 bg-[var(--bg-light)] border border-[var(--border-light)] rounded-lg text-[var(--text-light-primary)] text-sm placeholder-zinc-400 focus:outline-none focus:border-[var(--violet)]/50 focus:ring-1 focus:ring-[var(--violet)]/20 transition-colors duration-200"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs font-semibold text-[var(--text-light-muted)] uppercase tracking-widest">Message</label>
+                    <textarea
+                      name="message"
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="Tell me about your project..."
+                      rows={5}
+                      required
+                      className="w-full px-4 py-3 bg-[var(--bg-light)] border border-[var(--border-light)] rounded-lg text-[var(--text-light-primary)] text-sm placeholder-zinc-400 focus:outline-none focus:border-[var(--violet)]/50 focus:ring-1 focus:ring-[var(--violet)]/20 transition-colors duration-200 resize-none"
+                    />
+                  </div>
+
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    type="submit"
+                    className="h-11 w-full bg-[var(--violet)] hover:bg-[var(--violet-hover)] text-white text-sm font-semibold rounded-lg transition-colors duration-200"
                   >
-                    {link.icon}
-                  </a>
-                ))}
-              </div>
+                    Send message
+                  </motion.button>
+                </form>
+              )}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -5,14 +5,16 @@ import { motion } from "framer-motion";
 
 const currentYear = new Date().getFullYear();
 
-const footerLinks = [
+const cols = [
   {
-    title: "Navigation",
+    title: "Pages",
     links: [
       { name: "Home", href: "#hero" },
+      { name: "About", href: "#about" },
       { name: "Services", href: "#services" },
       { name: "Portfolio", href: "#portfolio" },
-      { name: "About", href: "#about" },
+      { name: "Pricing", href: "#pricing" },
+      { name: "Contact", href: "#contact" },
     ],
   },
   {
@@ -27,95 +29,71 @@ const footerLinks = [
   {
     title: "Connect",
     links: [
-      { name: "LinkedIn", href: "https://linkedin.com/in/meAasifAli" },
       { name: "GitHub", href: "https://github.com/meAasifAli" },
+      { name: "LinkedIn", href: "https://linkedin.com/in/meAasifAli" },
       { name: "Instagram", href: "https://instagram.com/_asif_ali10" },
+      { name: "Email", href: "mailto:aasif15310@gmail.com" },
     ],
   },
 ];
 
-const Footer = () => {
-  return (
-    <footer className="bg-[var(--bg-secondary)] text-[var(--text-secondary)] py-16 border-t border-gray-200">
-      <div className="px-4 md:px-0 w-full sm:w-full md:w-4/5 lg:w-4/5 mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6"
-          >
-            <div className="flex items-center space-x-2">
-              <span className="text-xl font-bold text-[var(--text-secondary)]">
-                Aasif Ali
-              </span>
-            </div>
-            <p className="text-[var(--text-secondary)] opacity-65 text-sm leading-relaxed">
-              Creating seamless, scalable, and user-centric digital experiences,
-              from interactive frontends to efficient backend architectures.
-            </p>
-          </motion.div>
-
-          {/* Links Sections */}
-          {footerLinks.map((section, index) => (
-            <motion.div
-              key={section.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="space-y-6"
-            >
-              <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-                {section.title}
-              </h3>
-              <ul className="space-y-4">
-                {section.links.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      target="_blank"
-                      href={link.href}
-                      className="text-[var(--text-secondary)] opacity-65 hover:opacity-100 transition-colors duration-300"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Bottom Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-16 pt-8 border-t border-gray-200"
-        >
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-[var(--text-secondary)] opacity-65 text-sm">
-              © {currentYear} Aasif Ali. All rights reserved.
-            </p>
-            <div className="flex space-x-6">
-              <a
-                href="#"
-                className="text-[var(--text-secondary)] opacity-65 hover:opacity-100 transition-colors duration-300"
-              >
-                Privacy Policy
-              </a>
-              <a
-                href="#"
-                className="text-[var(--text-secondary)] opacity-65 hover:opacity-100 transition-colors duration-300"
-              >
-                Terms of Service
-              </a>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </footer>
-  );
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] } },
 };
+
+const VP = { once: true, margin: "-60px" } as const;
+
+const Footer = () => (
+  <footer className="bg-[var(--bg-dark)] border-t border-[var(--border-dark)]">
+    <div className="max-w-6xl mx-auto px-5 py-10 md:py-14">
+      <motion.div
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+        initial="hidden"
+        whileInView="show"
+        viewport={VP}
+        className="grid grid-cols-2 sm:grid-cols-4 gap-8 md:gap-10"
+      >
+        {/* Brand */}
+        <motion.div variants={fadeUp} className="col-span-2 sm:col-span-1 flex flex-col gap-4">
+          <div>
+            <p className="text-base font-bold text-white">Aasif Ali</p>
+            <p className="text-xs text-white/30 mt-0.5">Full Stack Gen-AI Engineer</p>
+          </div>
+          <p className="text-sm text-white/30 leading-relaxed max-w-[200px]">
+            Building scalable web apps and digital products.
+          </p>
+        </motion.div>
+
+        {/* Link columns */}
+        {cols.map((col) => (
+          <motion.div key={col.title} variants={fadeUp}>
+            <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-4">{col.title}</p>
+            <ul className="space-y-2.5">
+              {col.links.map((l) => (
+                <li key={l.name}>
+                  <a href={l.href} className="text-sm text-white/30 hover:text-white/60 transition-colors duration-200">
+                    {l.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={VP}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="mt-12 pt-6 border-t border-[var(--border-dark)] flex flex-col sm:flex-row items-center justify-between gap-3"
+      >
+        <p className="text-sm text-white/20">© {currentYear} Aasif Ali. All rights reserved.</p>
+        <p className="text-sm text-white/15">Built with Next.js</p>
+      </motion.div>
+    </div>
+  </footer>
+);
 
 export default Footer;
