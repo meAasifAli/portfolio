@@ -94,7 +94,7 @@ const Hero = () => {
               className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight"
             >
               Fullstack <br />
-              <span className="text-[var(--violet)]">Gen-AI Engineer</span>
+              <span className="text-[var(--violet)]">AI Engineer</span>
             </motion.h1>
 
             <motion.p
